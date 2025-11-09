@@ -105,7 +105,6 @@ def shortest_path(source, target):
         node = frontier.remove()
         # If node is the goal, then we have a solution
         if node.state == target:
-            print(target)
             result = list()
             while node.parent is not None:
                 result.append((node.action, node.state))
@@ -115,7 +114,8 @@ def shortest_path(source, target):
         # Mark node as explored
         explored.add(node.state)
         # Add neighbors to frontier
-        for action, state in neighbors_for_person(node.state):
+        neighbors = neighbors_for_person(node.state)
+        for action, state in neighbors:
             if not frontier.contains_state(state) and state not in explored:
                 frontier.add(Node(state, node, action))
                 
